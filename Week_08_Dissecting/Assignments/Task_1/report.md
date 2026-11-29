@@ -1,0 +1,1 @@
+I use GitHub Copilot in Visual Studio Code. I couldn't edit its original system prompt directly, so I used the Custom Instructions feature instead. This allowed me to add my own instructions that Copilot can follow when helping me with code.
