@@ -19,3 +19,29 @@
 ## Task 4
 - Awarded: 2b
 - Commentary: I like the boxplots, they are almost as informative as violin plots; you pretty deep dived with the statistical tests; I also appreciate the limitations section at the end
+
+# Week 04 Requirements
+- Awarded: 5b out of 5b
+- Commentary: Breakdown below
+
+## Task 1
+- Awarded: 5b
+- Commentary: good that you restric feedback loop iterations; one source file per agent is a great way to keep your code organized; good priority scale - kind of standard I have seen in the industry; tests are a nice touch
+- Breakdown:
+
+| SPEC | IS_MET | POINTS | COMMENTARY |
+|---|---|---|---|
+| ANS1. At least 3 agentic (LLM-invoking) nodes | Yes | 0.40 | |
+| ANS2. At least 1 deterministic (non-AI) node | Yes | 0.40 | |
+| ANS3. At least 1 feedback loop | Yes | 0.40 | |
+| ANS4. At least 3 different LLM models | Yes | 0.40 | |
+| ANS5. Implemented in Python's LangGraph framework | Yes | 0.40 | |
+| OS1. Single structured document | Yes | 0.33 | |
+| OS2. Unique identification of each requirement | Yes | 0.33 | |
+| OS3. No (semantically) duplicate requirements | Yes | 0.33 | |
+| OS4. Tracing - for each requirement, from which input documents was it derived? | Yes | 0.33 | |
+| OS5. Each requirement should have a short descriptive name and a paragraph-long explanation | Yes | 0.33 | |
+| OS6. Each requirement should have assigned its priority; priority scale should be explained in the document | Yes | 0.33 | |
+| OS7. Consistency across requirements - consistent language and vocabulary, no semantically contradictive/conflicting requirements | Yes | 0.33 | |
+| OS8. Completeness - Make sure not to ignore requirements from the input documents | Yes | 0.33 | |
+| OS9. Blacklist - if an identified requirement is discarded because it is confiting, or nonsensical, it should also be recorded in separate section with explanation why it was discarded | Yes | 0.33 | |
