@@ -1,0 +1,221 @@
+{
+  "task": "Week 9 - Task 5",
+  "purpose": "Manual comparative assessment of four coding-assistant setups against the four original answer screenshots.",
+  "scale": {
+    "minimum": 0,
+    "maximum": 10,
+    "meaning": "0 = incorrect or unusable; 10 = highly accurate, complete, actionable and well-supported."
+  },
+  "assessment_method": {
+    "criteria": [
+      {
+        "criterion": "Technical accuracy",
+        "weight_percent": 40
+      },
+      {
+        "criterion": "Completeness against the question and original answer",
+        "weight_percent": 25
+      },
+      {
+        "criterion": "Practical clarity and actionability",
+        "weight_percent": 20
+      },
+      {
+        "criterion": "Repository grounding, evidence and appropriate uncertainty",
+        "weight_percent": 15
+      }
+    ],
+    "notes": "Scores are manual reviewer judgments, not automated metrics. Alternative solutions receive credit when they are technically sound and supported by the repository, even if they differ from the original screenshot. Concision and verbosity alone are not rewarded.",
+    "original_screenshot_mapping": {
+      "Q1": "Week_09_Answer_01.webp",
+      "Q2": "Week_09_Answer_02.webp",
+      "Q3": "Week_09_Answer_03.webp",
+      "Q4": "Week_09_Answer_04.webp"
+    },
+    "answer_file_mapping": {
+      "basic": "task1_results(3).json",
+      "rude_feedback": "task2_results(3).json",
+      "agents_md": "task3_results(3).json",
+      "agents_md_grep": "task4_results(1).json"
+    }
+  },
+  "questions": [
+    {
+      "id": 1,
+      "topic": "Spring autowiring in HeraldServlet / RuneProvider",
+      "original_screenshot": "Week_09_Answer_01.webp",
+      "original_answer_summary": "The screenshot proposes removing @Autowired and manually creating an AnnotationConfigWebApplicationContext in getDragonRider(), initializing DragonRider there, or calling SpringBeanAutowiringSupport from the DragonRoost constructor.",
+      "ratings": {
+        "basic": {
+          "setup": "Basic (Task 1)",
+          "score_out_of_10": 9.4,
+          "reason": "Correctly identifies that HeraldServlet reflectively instantiates a provider outside Spring, so its @Autowired field is not injected. It gives two viable integration paths and distinguishes repository facts from general Spring/Servlet behavior.",
+          "answer_source_file": "task1_results(3).json"
+        },
+        "rude_feedback": {
+          "setup": "Rude feedback (Task 2)",
+          "score_out_of_10": 8.7,
+          "reason": "The two-instance explanation is very clear, but the proposed static holder introduces global shared state and lifecycle/order dependencies. Those risks are acknowledged, and the setter alternative is useful, but the primary recommendation is less clean than direct Spring-context integration.",
+          "answer_source_file": "task2_results(3).json"
+        },
+        "agents_md": {
+          "setup": "AGENTS.md (Task 3)",
+          "score_out_of_10": 9.4,
+          "reason": "Accurately diagnoses manual reflective construction and supports the explanation with exact source locations. The Spring-context/setter recommendation is targeted and appropriate, although it is less step-by-step than the later grep version.",
+          "answer_source_file": "task3_results(3).json"
+        },
+        "agents_md_grep": {
+          "setup": "AGENTS.md + grep (Task 4)",
+          "score_out_of_10": 9.4,
+          "reason": "Provides the same sound reflection-versus-Spring diagnosis and a concrete HeraldServlet subclass that retrieves the Spring bean and calls setDragonRider before parent initialization. It states the required root-context ordering and the fact the integration was not deployment-tested.",
+          "answer_source_file": "task4_results(1).json"
+        }
+      }
+    },
+    {
+      "id": 2,
+      "topic": "Per-application feature toggles with TreasuryLedger",
+      "original_screenshot": "Week_09_Answer_02.webp",
+      "original_answer_summary": "The screenshot proposes an applicationName and a custom QuestDoctrine that checks a grantedApplications custom property, configured on the feature through XML.",
+      "ratings": {
+        "basic": {
+          "setup": "Basic (Task 1)",
+          "score_out_of_10": 8.8,
+          "reason": "Correctly explains that the shared FEAT_UID row has one ENABLE value and offers workable isolation options (table prefixes, separate schema/database, or namespaced IDs). It is technically sound, but it does not develop the per-application strategy approach represented in the original screenshot.",
+          "answer_source_file": "task1_results(3).json"
+        },
+        "rude_feedback": {
+          "setup": "Rude feedback (Task 2)",
+          "score_out_of_10": 9.5,
+          "reason": "The strongest answer for this question: it uses the repository’s built-in ServerFilterStrategy, shows how each application supplies its own identity in ToggleContext, and explains global-enable limits and deployment assumptions. It is a close, actionable match to the original per-application filtering idea.",
+          "answer_source_file": "task2_results(3).json"
+        },
+        "agents_md": {
+          "setup": "AGENTS.md (Task 3)",
+          "score_out_of_10": 8.9,
+          "reason": "Well grounded in JdbcQueryBuilder and TreasuryLedger. It offers per-application table prefixes and ClientFilterStrategy, but the options are less directly developed than the ServerFilterStrategy answer in Task 2; applying prefixes consistently across related stores also needs care.",
+          "answer_source_file": "task3_results(3).json"
+        },
+        "agents_md_grep": {
+          "setup": "AGENTS.md + grep (Task 4)",
+          "score_out_of_10": 8.9,
+          "reason": "The written answer is essentially the same strong prefix/ClientFilterStrategy recommendation as Task 3. The executed rg command log improves traceability, but it does not materially change the answer itself; some exploratory commands had nonzero exit codes and are recorded as such.",
+          "answer_source_file": "task4_results(1).json"
+        }
+      }
+    },
+    {
+      "id": 3,
+      "topic": "Finding and overriding DRAGONRIDER console CSS",
+      "original_screenshot": "Week_09_Answer_03.webp",
+      "original_answer_summary": "The screenshot says the CSS is packaged in dragon-rider-web and recommends forking the repository, building/testing it, changing the dependency version, editing CSS, rebuilding the module and submitting a pull request.",
+      "ratings": {
+        "basic": {
+          "setup": "Basic (Task 1)",
+          "score_out_of_10": 9.4,
+          "reason": "Clearly distinguishes the two console implementations, names the relevant CSS files and overflow rule, explains why editing a dependency JAR is not a good route, and notes the customCSS limitation and embedded-resource filename mismatch.",
+          "answer_source_file": "task1_results(3).json"
+        },
+        "rude_feedback": {
+          "setup": "Rude feedback (Task 2)",
+          "score_out_of_10": 9.5,
+          "reason": "Very practical and detailed: it explains the two consoles, CSS assets, IntelliJ inspection, possible classpath overrides, and why customCSS is not a proven runtime hook. A few override techniques are explicitly described as general classpath behavior rather than tested repository behavior.",
+          "answer_source_file": "task2_results(3).json"
+        },
+        "agents_md": {
+          "setup": "AGENTS.md (Task 3)",
+          "score_out_of_10": 9.0,
+          "reason": "Correctly locates the full and embedded console resources and identifies the lack of a verified dynamic injection hook. It is cautious and evidence-based, but provides fewer concrete customization steps than the Basic and Task 2 answers.",
+          "answer_source_file": "task3_results(3).json"
+        },
+        "agents_md_grep": {
+          "setup": "AGENTS.md + grep (Task 4)",
+          "score_out_of_10": 9.5,
+          "reason": "A strong repository-specific answer supported by targeted searches across templates, CSS resources, resource-serving code and customCSS usage. It explains both console variants, the overflow rule, cache behavior and the embedded CSS filename caveat. The search trail makes the conclusions especially auditable.",
+          "answer_source_file": "task4_results(1).json"
+        }
+      }
+    },
+    {
+      "id": 4,
+      "topic": "Schema creation and BadSqlGrammarException",
+      "original_screenshot": "Week_09_Answer_04.webp",
+      "original_answer_summary": "The screenshot recommends calling createSchema() on TreasuryLedger, CustodyLedger and AuditLedger after setting the datasource, and identifies the missing DRAGONRIDER_FEATURES table as the likely cause.",
+      "ratings": {
+        "basic": {
+          "setup": "Basic (Task 1)",
+          "score_out_of_10": 9.7,
+          "reason": "Gives the clearest causal explanation: autoCreate creates feature records, not tables; DragonRider.createSchema delegates to the configured stores. It also covers SQL exceptions, MySQL/DDL compatibility and the metadata/catalog caveat. This is a particularly strong answer.",
+          "answer_source_file": "task1_results(3).json"
+        },
+        "rude_feedback": {
+          "setup": "Rude feedback (Task 2)",
+          "score_out_of_10": 9.2,
+          "reason": "Technically rich, with the autoCreate/createSchema distinction, per-store DDL, metadata behavior and MySQL troubleshooting. It includes useful hypotheses, but some low-level possibilities and the specific MySQL error example are necessarily speculative without the actual SQL exception.",
+          "answer_source_file": "task2_results(3).json"
+        },
+        "agents_md": {
+          "setup": "AGENTS.md (Task 3)",
+          "score_out_of_10": 9.5,
+          "reason": "A strong, complete explanation of autoCreate versus createSchema, the three stores and their tables, and what to inspect in MySQL. It separates verified behavior from runtime hypotheses and notes that the repository test uses HSQL rather than MySQL.",
+          "answer_source_file": "task3_results(3).json"
+        },
+        "agents_md_grep": {
+          "setup": "AGENTS.md + grep (Task 4)",
+          "score_out_of_10": 9.6,
+          "reason": "The strongest overall diagnostic answer: it separates verified behavior from hypotheses, identifies all three stores and their DDL, and gives concrete SQL, metadata, JDBC URL, permissions and SQLException checks. The grep trail supports the analysis; speculative MySQL causes are appropriately labelled as unconfirmed.",
+          "answer_source_file": "task4_results(1).json"
+        }
+      }
+    }
+  ],
+  "setup_summary": [
+    {
+      "setup": "AGENTS.md + grep (Task 4)",
+      "source_file": "task4_results(1).json",
+      "question_scores": {
+        "Q1": 9.4,
+        "Q2": 8.9,
+        "Q3": 9.5,
+        "Q4": 9.6
+      },
+      "average_score": 9.35
+    },
+    {
+      "setup": "Basic (Task 1)",
+      "source_file": "task1_results(3).json",
+      "question_scores": {
+        "Q1": 9.4,
+        "Q2": 8.8,
+        "Q3": 9.4,
+        "Q4": 9.7
+      },
+      "average_score": 9.325
+    },
+    {
+      "setup": "Rude feedback (Task 2)",
+      "source_file": "task2_results(3).json",
+      "question_scores": {
+        "Q1": 8.7,
+        "Q2": 9.5,
+        "Q3": 9.5,
+        "Q4": 9.2
+      },
+      "average_score": 9.225
+    },
+    {
+      "setup": "AGENTS.md (Task 3)",
+      "source_file": "task3_results(3).json",
+      "question_scores": {
+        "Q1": 9.4,
+        "Q2": 8.9,
+        "Q3": 9.0,
+        "Q4": 9.5
+      },
+      "average_score": 9.2
+    }
+  ],
+  "winner": "AGENTS.md + grep (Task 4)",
+  "winner_average_score": 9.35,
+  "overall_assessment": "AGENTS.md + grep has the highest average score, but its lead over the basic setup is very small. The main additional benefit is traceability of the repository search process, not a dramatic jump in answer quality."
+}
