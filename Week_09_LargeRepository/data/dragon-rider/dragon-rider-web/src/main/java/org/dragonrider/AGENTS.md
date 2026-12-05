@@ -1,0 +1,8 @@
+﻿# dragon-rider-web/src/main/java/org/dragonrider
+
+Production Java package org.dragonrider. Keep these classes within the module's production implementation and preserve their package/API relationships.
+
+Module context: Servlet/JSP web interface built around the core module, with Thymeleaf, tag libraries, static assets, and web resources. Keep Java view/controller behavior consistent with templates and resource paths.
+
+Child directories: web.
+
