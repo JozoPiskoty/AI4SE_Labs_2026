@@ -45,3 +45,19 @@
 | OS7. Consistency across requirements - consistent language and vocabulary, no semantically contradictive/conflicting requirements | Yes | 0.33 | |
 | OS8. Completeness - Make sure not to ignore requirements from the input documents | Yes | 0.33 | |
 | OS9. Blacklist - if an identified requirement is discarded because it is confiting, or nonsensical, it should also be recorded in separate section with explanation why it was discarded | Yes | 0.33 | |
+
+# Week 05 Designing
+- Awarded: 5b out of 5b
+- Commentary: Breakdown below
+
+## Task 1
+- Awarded: 1.5b
+- Commentary: you traveled far and wide within the architecture proposals - the 'follow-ups' nicely show some deep diving, were you not lost at some point? :)
+
+## Task 2
+- Awarded: 1.5b
+- Commentary: I second the final decision; I appreciate the risks section in ADR; I'm thinking that maybe background worker and load balancer are maybe a bit premature details at this stage of design, but since the situation we are modelling was not clearly defined, it may make sense
+
+## Task 3
+- Awarded: 2b
+- Commentary: cool that you split the required skill into two - sometimes you may want to create ADR e.g. from input files rather than by discussing it; great that your skills also feature additional files; the skill could enable greater technical debt if it was refined to do so, but I appreciate the honesty; in general, skills SHOULD lead to time saving, as they spare you the need to write detailed prompts, of course, not every skill on every occassion actually ends up serving this cause; the habit of storing completed (complex) tasks/sessions as skills and reusing them can help you create your own personal toolbox you can rely on
